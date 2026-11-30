@@ -75,6 +75,9 @@ class CounterStatus {
   /// Usage access: time in Instagram and YouTube. The Accessibility counter (reel counts) is optional on top.
   final bool usageAccess;
 
+  /// Device admin is on, so Settings greys out Force stop and the blocker can't be force stopped.
+  final bool forceStopGuard;
+
   CounterStatus.fromMap(Map m)
       : serviceEnabled = m['serviceEnabled'] == true,
         serviceRunning = m['serviceRunning'] == true,
@@ -83,7 +86,8 @@ class CounterStatus {
         sdkInt = (m['sdkInt'] as num?)?.toInt() ?? 0,
         manufacturer = m['manufacturer'] as String? ?? '',
         capture = m['capture'] == true,
-        usageAccess = m['usageAccess'] == true;
+        usageAccess = m['usageAccess'] == true,
+        forceStopGuard = m['forceStopGuard'] == true;
 
   /// Phones whose battery managers kill background services unless Autostart is allowed.
   bool get needsAutostart => const ['xiaomi', 'redmi', 'poco', 'oppo', 'realme', 'oneplus', 'vivo', 'iqoo', 'huawei', 'honor']
@@ -161,7 +165,7 @@ class FullBridge {
   Future<CounterStatus> status() async => CounterStatus.fromMap((await _ch.invokeMapMethod('status'))!);
 
   /// Opens a system screen: `openUsageAccess`, `openAccessibilitySettings`, `openAppInfo`, `openNotificationSettings`,
-  /// `requestBatteryExemption` or `openAutostart`.
+  /// `requestBatteryExemption`, `openAutostart`, `requestForceStopGuard` or `removeForceStopGuard`.
   Future<void> open(String screen) => _ch.invokeMethod(screen);
 }
 

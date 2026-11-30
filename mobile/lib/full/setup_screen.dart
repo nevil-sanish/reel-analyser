@@ -144,6 +144,19 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
                   _step('Allow Autostart', '${s.manufacturer} phones stop background apps unless Autostart is on.', null,
                       'openAutostart', 'Open'),
                 ],
+                _header(context, 'Keep the blocker on', 'Android never restarts an app after Force stop.'),
+                SwitchListTile(
+                  secondary: Icon(s.forceStopGuard ? Icons.check_circle : Icons.radio_button_unchecked,
+                      color: s.forceStopGuard ? Brand.gold : null),
+                  title: const Text('Protect from Force stop'),
+                  subtitle: const Text('Turns Reel Analyser into a device admin with no device controls, so Force stop is greyed out '
+                      'and blocked apps stay blocked. Turn this off before uninstalling.'),
+                  value: s.forceStopGuard,
+                  onChanged: (v) async {
+                    await _go(v ? 'requestForceStopGuard' : 'removeForceStopGuard');
+                    _load();
+                  },
+                ),
                 if (s.serviceEnabled && !s.serviceRunning)
                   const ListTile(
                     leading: Icon(Icons.info_outline),

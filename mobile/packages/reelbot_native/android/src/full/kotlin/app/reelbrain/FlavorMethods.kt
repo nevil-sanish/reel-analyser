@@ -138,6 +138,8 @@ object FlavorMethods {
                 "requestBatteryExemption" -> result.success(
                     launch(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${ctx.packageName}")))
                         || launch(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)))
+                "requestForceStopGuard" -> result.success(launch(ForceStopGuard.request(ctx)))
+                "removeForceStopGuard" -> { ForceStopGuard.remove(ctx); result.success(null) }
                 "openAutostart" -> result.success(autostart.any { (p, a) -> launch(Intent().setComponent(ComponentName(p, a))) } || launch(appInfo()))
                 else -> return false
             }
@@ -184,6 +186,7 @@ object FlavorMethods {
                 "used" to db.usedToday(localDate(now)) + AppUsage.todayMs(ctx, s.active.filter { it.kind == "app" }.map { it.id }.toSet())
                     .mapKeys { "app:${it.key}" },
                 "usageAccess" to AppUsage.granted(ctx),
+                "forceStopGuard" to ForceStopGuard.active(ctx),
                 "overlay" to LimitsService.overlayGranted(ctx),
                 "siteFilter" to (android.net.VpnService.prepare(ctx) == null),
                 "siteMethod" to SiteMethod.get(ctx),

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No policies: the app is a device admin only so Settings greys out Force stop while blocking is on. -->
+<device-admin>
+  <uses-policies/>
+</device-admin>
