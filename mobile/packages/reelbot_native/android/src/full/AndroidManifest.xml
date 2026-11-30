@@ -34,6 +34,7 @@
     <receiver android:name="app.reelbrain.LimitsBootReceiver" android:exported="false">
       <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
     </receiver>
+    <activity android:name="app.reelbrain.ForceStopGuardActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true"/>
     <receiver android:name="app.reelbrain.ForceStopGuard" android:exported="true" android:permission="android.permission.BIND_DEVICE_ADMIN">
       <meta-data android:name="android.app.device_admin" android:resource="@xml/reel_admin"/>
       <intent-filter><action android:name="android.app.action.DEVICE_ADMIN_ENABLED"/></intent-filter>

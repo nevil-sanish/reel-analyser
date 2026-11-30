@@ -5,6 +5,8 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.app.Activity
+import android.os.Bundle
 
 /**
  * Android never restarts a force-stopped app on its own, so the blocker cannot come back after Force stop. Settings disables
@@ -26,4 +28,14 @@ class ForceStopGuard : DeviceAdminReceiver() {
 
     override fun onDisableRequested(context: Context, intent: Intent): CharSequence =
         "Force stop protection goes off: force stopping Reel Analyser will switch off the blocker until you open the app again."
+}
+
+/** Settings closes the Activate screen at once when it is opened as a new task, so it is opened from here, in our task. */
+class ForceStopGuardActivity : Activity() {
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        if (ForceStopGuard.active(this)) finish() else startActivityForResult(ForceStopGuard.request(this), 8)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = finish()
 }

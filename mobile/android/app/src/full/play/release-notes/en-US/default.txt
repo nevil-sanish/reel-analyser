@@ -1,1 +1,1 @@
-New: Protect from Force stop (Set up Insights). With it on, Android greys out Force stop for the app, so the blocker and time limits keep working. Turn it off before uninstalling.
+Fix: the Protect from Force stop switch (Set up Insights) now opens Android's Activate screen, shows whether protection is on, and turns it off. With it on, Force stop is greyed out so the blocker keeps working.

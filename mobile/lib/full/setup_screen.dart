@@ -154,6 +154,8 @@ class _SetupScreenState extends State<SetupScreen> with WidgetsBindingObserver {
                   value: s.forceStopGuard,
                   onChanged: (v) async {
                     await _go(v ? 'requestForceStopGuard' : 'removeForceStopGuard');
+                    // Removing the admin finishes a moment later; turning it on reloads when the app comes back.
+                    if (!v) await Future<void>.delayed(const Duration(milliseconds: 600));
                     _load();
                   },
                 ),

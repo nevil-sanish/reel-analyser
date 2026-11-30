@@ -1,6 +1,6 @@
 # Progress (written 2026-11-09, about 21:20 IST)
 
-## Latest (2026-11-30, ~09:40 IST): v1.2.7.1 RELEASED: Protect from Force stop (device admin greys out Force stop, #62 open until the in-app switch is checked on the phone). Note: `dpm remove-active-admin` over adb is refused for this admin; turn it off with the app switch.
+## Latest (2026-11-30, ~09:50 IST): v1.2.7.2 RELEASED: Protect from Force stop switch fixed and checked on the phone (#62 closed). v1.2.7.1 had added it with a broken switch. Note: `dpm remove-active-admin` over adb is refused for this admin; turn it off with the app switch.
 
 ## Earlier (2026-11-28, ~18:50 IST): v1.2.7.0 RELEASED on GitHub (#57 folders, #58 note screen, #59 tour/name/themes, #60 logo; release issue #61)
 - Only #52 (Testing) and #6 (F-Droid) are open.
